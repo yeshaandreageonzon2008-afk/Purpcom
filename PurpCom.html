@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angels & Demons Travel Presentation - NGYEKFLIX</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #141414;
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Screen Management */
+        .screen {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* 1. Ngyekflix Intro Animation Screen */
+        #intro-screen {
+            background-color: #000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .ng-logo-zoom {
+            font-size: 8rem;
+            font-weight: 900;
+            color: #E50914;
+            letter-spacing: -2px;
+            text-shadow: 0 0 30px rgba(229, 9, 20, 0.8);
+            animation: zoomNG 2.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+
+        @keyframes zoomNG {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+
+            40% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+
+            75% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(4.5);
+                opacity: 0;
+            }
+        }
+
+        /* 2. Profile Selection Screen */
+        #profile-screen {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #141414;
+        }
+
+        .profile-title {
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .profiles-container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .profile-card {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .profile-card:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar-box {
+            width: 150px;
+            height: 150px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid transparent;
+            margin-bottom: 12px;
+            background-color: #333;
+        }
+
+        .profile-card:hover .avatar-box {
+            border-color: #fff;
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-name {
+            color: gray;
+            font-size: 1.2rem;
+        }
+
+        .profile-card:hover .profile-name {
+            color: #fff;
+        }
+
+        /* 3. Main Dashboard Screen */
+        #dashboard-screen {
+            flex-direction: column;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(20, 20, 20, 1) 100%);
+            overflow-y: auto;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0));
+            position: fixed;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .nav-logo {
+            color: #E50914;
+            font-size: 2.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero-section {
+            height: 65vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            background: linear-gradient(to right, #141414 35%, rgba(20, 20, 20, 0.2) 75%),
+                url('Angels and demons.jpg') no-repeat center center/cover;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            background-color: #E50914;
+            color: white;
+            padding: 4px 10px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            color: #ccc;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-buttons button {
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 12px;
+            transition: transform 0.2s;
+        }
+
+        .hero-buttons button:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-play {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .btn-info {
+            background-color: rgba(109, 109, 110, 0.8);
+            color: #fff;
+        }
+
+        /* Recommendation Section */
+        .recommendation-section {
+            padding: 20px 60px 40px 60px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .row-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .movie-card {
+            height: 220px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: #222;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.5);
+            z-index: 5;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .movie-card-overlay {
+            position: absolute;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+            width: 100%;
+            padding: 20px 15px;
+        }
+
+        .movie-card-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9);
+        }
+
+        /* 4. Detail View Layout */
+        #detail-screen {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+        }
+
+        #detail-screen.active {
+            display: flex;
+        }
+
+        .detail-left-panel {
+            width: 45%;
+            height: 100%;
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #141414;
+            z-index: 2;
+            overflow-y: auto;
+        }
+
+        .back-nav {
+            cursor: pointer;
+            color: #aaa;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .back-nav:hover {
+            color: #fff;
+        }
+
+        .brand-subtitle {
+            color: #E50914;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .detail-movie-title {
+            font-size: 3.2rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            line-height: 1;
+        }
+
+        .meta-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        .tag-box {
+            border: 1px solid #555;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .detail-description {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .custom-action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-action-custom {
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn-primary-custom {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #ddd;
+        }
+
+        .btn-secondary-custom {
+            background-color: #333;
+            color: #fff;
+        }
+
+        .btn-secondary-custom:hover {
+            background-color: #444;
+        }
+
+        /* Right Side: Media Panel */
+        .detail-right-panel {
+            width: 55%;
+            height: 100%;
+            position: relative;
+            background-color: #080808;
+            overflow-y: auto;
+        }
+
+        .flag-view {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Maximized Image Gallery Overlay */
+        .gallery-wrapper {
+            display: none;
+            padding: 30px;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .gallery-wrapper.active {
+            display: block;
+        }
+
+        .gallery-title-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-back-flag {
+            background: #E50914;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .visual-cards-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .visual-card {
+            background-color: #1c1c1c;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .visual-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .visual-card-text {
+            padding: 15px;
+            font-size: 0.95rem;
+            color: #eee;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SCREEN 1: Ngyekflix Intro Animation -->
+    <div id="intro-screen" class="screen active" onclick="goToProfileScreen()">
+        <div class="ng-logo-zoom">NG</div>
+    </div>
+
+    <!-- SCREEN 2: Account/Profile Selection -->
+    <div id="profile-screen" class="screen">
+        <h1 class="profile-title">Who's watching?</h1>
+        <div class="profiles-container">
+            <div class="profile-card" onclick="goToDashboard()">
+                <div class="avatar-box">
+                    <img src="My Profile_2.jfif" alt="Profile Picture">
+                </div>
+                <div class="profile-name">Book Explorer</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: Main Dashboard -->
+    <div id="dashboard-screen" class="screen">
+        <div class="navbar">
+            <div class="nav-logo">NGYEKFLIX</div>
+            <div style="font-size: 0.9rem; color: #aaa;">Angels & Demons Travel Edition</div>
+        </div>
+
+        <div class="hero-section">
+            <div class="hero-content">
+                <span class="hero-tag">FEATURED MOVIE</span>
+                <h1 class="hero-title">Angels & Demons</h1>
+                <p class="hero-desc">Inspired by Robert Langdon's adventure in the Da Vinci Code, Angels & Demons, and
+                    the Lost Symbol, uncover Yesha Geonzon's eyed destinations across Europe through secret societies,
+                    historical art codes, and monumental destinations in Italy, Germany, and France.</p>
+                <div class="hero-buttons">
+                    <button class="btn-play" onclick="showDetail('italy')">▶ Explore Journey</button>
+                    <button class="btn-info" onclick="showDetail('italy')">ℹ More Info</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="recommendation-section">
+            <h2 class="section-title">Recommended Destinations Inspired by Angels & Demons</h2>
+            <div class="row-cards">
+                <!-- Italy Flag Cover (No Watermark) -->
+                <div class="movie-card" onclick="showDetail('italy')">
+                    <img src="Flag of italy.jpg" alt="Italy Flag">
+                    <div class="movie-card-overlay">
+                        <div class="movie-card-title">Italy</div>
+                    </div>
+                </div>
+                <!-- Germany Flag Cover -->
+                <div class="movie-card" onclick="showDetail('germany')">
+                    <img src="flag of germany_2.jpg" alt="Germany Flag">
+                    <div class="movie-card-overlay">
+                        <div class="movie-card-title">Germany</div>
+                    </div>
+                </div>
+                <!-- France Flag Cover -->
+                <div class="movie-card" onclick="showDetail('france')">
+                    <img src="flag of france_2.jpg" alt="France Flag">
+                    <div class="movie-card-overlay">
+                        <div class="movie-card-title">France</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: Detail View -->
+    <div id="detail-screen" class="screen">
+        <!-- Left Half: Details & Action Buttons -->
+        <div class="detail-left-panel">
+            <div class="back-nav" onclick="goToDashboard()">‹ BACK TO DASHBOARD</div>
+            <div class="brand-subtitle">NGYEKFLIX ORIGINAL</div>
+            <h1 id="country-title" class="detail-movie-title">Italy</h1>
+
+            <div class="meta-tags">
+                <span style="color: #46d369; font-weight: bold;">98% Match</span>
+                <span class="tag-box">2026</span>
+                <span class="tag-box">HD</span>
+                <span id="country-subtitle">The Path of Illumination & Renaissance Heart</span>
+            </div>
+
+            <p id="country-fit-desc" class="detail-description"></p>
+
+            <div class="custom-action-buttons">
+                <button class="btn-action-custom btn-primary-custom" onclick="showSubGallery('places')">
+                    ► Places I Want to Go To
+                </button>
+                <button class="btn-action-custom btn-secondary-custom" onclick="showSubGallery('etiquette')">
+                    💬 Basic Etiquette & Communication
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Half: Default Flag or Maximized Visual Gallery -->
+        <div class="detail-right-panel">
+            <!-- Flag View (Default) -->
+            <img id="flag-image-view" class="flag-view" src="" alt="Country Flag">
+
+            <!-- Dynamic Picture Gallery View -->
+            <div id="sub-gallery" class="gallery-wrapper">
+                <div class="gallery-title-bar">
+                    <h2 id="gallery-heading" style="color: #fff;">Places</h2>
+                    <button class="btn-back-flag" onclick="showFlagView()">‹ View Country Flag</button>
+                </div>
+                <div id="visual-cards-list" class="visual-cards-container">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const countryData = {
+            italy: {
+                title: "ITALY",
+                subtitle: "The Path of Illumination & Renaissance Heart",
+                flag: "Flag of italy.jpg",
+                fit: "Italy gives you the best of both worlds. Artistically, it is home to high-water marks of Renaissance and Baroque painting and sculpture (Michelangelo, Da Vinci, Bernini). Mythologically and cinematically, it is the canvas for the 'Path of Illumination' from Angels & Demons, allowing you to walk the exact fictional trail through Rome.",
+                places: [
+                    {
+                        img: "Destinations.jpeg",
+                        text: "<strong>Book Settings & Monuments:</strong> The Chigi Chapel in Santa Maria del Popolo (Earth element marker); St. Peter’s Square (Air element marker/Ponente airflow); Santa Maria della Vittoria for Bernini's Ecstasy of Saint Teresa (Fire element marker); Piazza Navona's Fountain of the Four Rivers (Water element marker); and Castel Sant’Angelo as the final lair."
+                    },
+                    {
+                        img: "Destinations1.jpeg",
+                        text: "<strong>Famous Highlights:</strong> Michelangelo’s David, the Sistine Chapel, dynamic baroque sculptures by Bernini, and Botticelli’s timeless masterpieces at the Uffizi Gallery."
+                    }
+                ],
+                etiquette: [
+                    {
+                        img: "Italian Greeting.jpeg",
+                        text: "<strong>Greetings:</strong> Italians usually greet warmly. A handshake is common in formal settings, while friends and family often exchange a kiss on both cheeks."
+                    },
+                    {
+                        img: "Italian Greeting 2.jpeg",
+                        text: "<strong>Words to Avoid:</strong> Swearing or casual blasphemy carries heavy cultural and historical weight in Catholic Italy and should be strictly avoided."
+                    },
+                    {
+                        img: "Italian Greeting 3.jpeg",
+                        text: "<strong>Respecting Diversity:</strong> Appreciate regional differences—Italians identify strongly with their specific city or region (Tuscan, Roman, Venetian) ahead of a monolithic national identity."
+                    }
+                ]
+            },
+            germany: {
+                title: "GERMANY",
+                subtitle: "The Real Historical Origin of the Illuminati",
+                flag: "flag of germany_2.jpg",
+                fit: "While the book focuses on Rome, Ingolstadt, Germany is implicitly referenced as the historical cradle where Adam Weishaupt founded the Bavarian Illuminati in 1776 to counter religious dogmatism, complemented by rich intellectual and artistic heritage.",
+                places: [
+                    {
+                        img: "Germany Destinations.jpeg",
+                        text: "<strong>Ingolstadt (Book & History Link):</strong> Trace the real birthplace of the order. Visit the Old University buildings, the Illuminatensaal meeting room, and the Bavarian Army Museum inside New Castle."
+                    },
+                    {
+                        img: "Germany Destinations 2.jpeg",
+                        text: "<strong>Munich Highlights:</strong> Explore the Alte Pinakothek housing massive collections of European old masters, alongside historic sites tied to the Bavarian Enlightenment."
+                    }
+                ],
+                etiquette: [
+                    {
+                        img: "German Greeting.jpeg",
+                        text: "<strong>Common Gestures:</strong> A firm handshake is standard for both greetings and goodbyes; bowing is generally not practiced outside theatrical settings."
+                    },
+                    {
+                        img: "German Greeting 2.jpeg",
+                        text: "<strong>Topics to Avoid:</strong> Direct references or jokes concerning 20th-century history/Nazi symbols carry utmost legal and social gravity; avoid overly loud public behavior."
+                    },
+                    {
+                        img: "German Greeting 3.jpeg",
+                        text: "<strong>Respecting iversity:</strong> Germans deeply value punctuality, privacy, clear direct communication, and strict adherence to workplace or social hierarchy."
+                    }
+                ]
+            },
+            france: {
+                title: "FRANCE",
+                subtitle: "Artistic Revolution & Esoteric Symbolism",
+                flag: "flag of france_2.jpg",
+                fit: "Though Angels & Demons is centered in Rome, its companion thriller The Da Vinci Code uses Paris (The Louvre, Rosslyn Chapel ties) as the ultimate ground zero for codes hidden in master paintings, rounding out your artistic revolution journey.",
+                places: [
+                    {
+                        img: "France Destinations.jpeg",
+                        text: "<strong>The Louvre (Paris):</strong> Essential ground zero for viewing monumental paintings (like the Mona Lisa) and looking closely at symbolic hidden details fueling art mysteries."
+                    },
+                    {
+                        img: "France Destinations 2.jfif",
+                        text: "<strong>Musée d'Orsay & Musée Rodin:</strong> Track the evolution of painting and sculpture into the modern era, observing how later avant-garde artists broke free from traditional constraints."
+                    }
+                ],
+                etiquette: [
+                    {
+                        img: "France Greeting.jpeg",
+                        text: "<strong>Common Gestures:</strong> The bise (light cheek kisses) is common among acquaintances, but a professional handshake is safest. Always begin interactions with a polite 'Bonjour'."
+                    },
+                    {
+                        img: "France Greeting 2.jpeg",
+                        text: "<strong>Topics to Avoid:</strong> Asking about someone's salary, personal finances, or political affiliations is considered intrusive in casual conversation."
+                    },
+                    {
+                        img: "France Greeting 3.jpeg",
+                        text: "<strong>Respecting Diversity:</strong> France prides itself on universalist civic culture. Trying to speak a little French before switching to English is deeply appreciated."
+                    }
+                ]
+            }
+        };
+
+        let activeCountryKey = 'italy';
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function goToProfileScreen() { switchScreen('profile-screen'); }
+        function goToDashboard() { switchScreen('dashboard-screen'); }
+
+        function showDetail(countryKey) {
+            activeCountryKey = countryKey;
+            const data = countryData[countryKey];
+
+            document.getElementById('country-title').innerText = data.title;
+            document.getElementById('country-subtitle').innerText = data.subtitle;
+            document.getElementById('country-fit-desc').innerText = data.fit;
+            document.getElementById('flag-image-view').src = data.flag;
+
+            showFlagView();
+            switchScreen('detail-screen');
+        }
+
+        function showFlagView() {
+            document.getElementById('flag-image-view').style.display = 'block';
+            document.getElementById('sub-gallery').classList.remove('active');
+        }
+
+        function showSubGallery(type) {
+            const data = countryData[activeCountryKey];
+            const listContainer = document.getElementById('visual-cards-list');
+            const heading = document.getElementById('gallery-heading');
+
+            listContainer.innerHTML = '';
+
+            const items = (type === 'places') ? data.places : data.etiquette;
+            heading.innerText = (type === 'places') ? "Places I Want to Go" : "Basic Etiquette & Communication";
+
+            items.forEach(item => {
+                listContainer.innerHTML += `
+                    <div class="visual-card">
+                        <img src="${item.img}" alt="Visual">
+                        <div class="visual-card-text">${item.text}</div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('flag-image-view').style.display = 'none';
+            document.getElementById('sub-gallery').classList.add('active');
+        }
+
+        // Auto transition from intro to profile
+        setTimeout(() => {
+            if (document.getElementById('intro-screen').classList.contains('active')) {
+                goToProfileScreen();
+            }
+        }, 2500);
+    </script>
+</body>
+
+</html>
